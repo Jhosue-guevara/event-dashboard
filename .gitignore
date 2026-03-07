@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # Confidential Configs
-src/services/api.js
+.env
