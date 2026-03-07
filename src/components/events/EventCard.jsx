@@ -75,8 +75,12 @@ const EventCard = ({ event, onDelete }) => {
         </h3>
         
         <div className="flex items-center gap-2 text-slate-400 text-sm mb-4 font-medium">
-          <span>{event.date}</span>
-          <span className="w-1 h-1 bg-slate-200 rounded-full"></span>
+          {event.date && (
+            <>
+              <span>{new Date(event.date + 'T00:00:00').toLocaleDateString()}</span>
+              <span className="w-1 h-1 bg-slate-200 rounded-full"></span>
+            </>
+          )}
           <span>{event.location || t('card_local')}</span>
         </div>
 

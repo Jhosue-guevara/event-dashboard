@@ -23,67 +23,47 @@ const ITEMS_PER_PAGE = 6;
 const EventList = ({ events, loading, onDelete }) => {
   const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(t('list_all'));
+  const [selectedCategory, setSelectedCategory] = useState('list_all');
   const [currentPage, setCurrentPage] = useState(1);
 
   /**
-   * MEMOIZACIÓN DE CATEGORÍAS
-   * useMemo cachea el resultado. Solo recalcula si el array de 'events' o la función 't' cambian.
-   * Complejidad: O(n) donde n es el número de eventos.
+   * Calcula las categorías únicas de todos los eventos.
+   * Antepone la clave estable `'list_all'` para representar el filtro "Todas".
+   * Se recalcula solo cuando cambia la lista de eventos.
    */
   const categories = useMemo(() => {
-    // 1. Extraemos solo los strings de categorías de cada evento.
-    // 2. Set() es una estructura de datos nativa en JS que NO permite valores duplicados.
     const uniqueCategories = new Set(events.map(e => e.category || 'General'));
-    // 3. Convertimos el Set de vuelta a un Array y le pegamos "Todas" (o su traducción) al inicio.
-    return [t('list_all'), ...Array.from(uniqueCategories)];
-  }, [events, t]);
+    return ['list_all', ...Array.from(uniqueCategories)];
+  }, [events]);
 
   /**
-   * MOTOR DE BÚSQUEDA Y FILTRADO
-   * También cacheado por useMemo. Se dispara solo si events, searchTerm o selectedCategory cambian.
-   * Evita procesar toda la lista de eventos en cada re-render del componente (ej: al abrir un tooltip).
+   * Filtra los eventos según el texto de búsqueda y la categoría seleccionada.
+   * La búsqueda es case-insensitive y aplica tanto al nombre como a la descripción.
+   * Se recalcula solo cuando cambian los eventos, el término de búsqueda o la categoría activa.
    */
   const filteredEvents = useMemo(() => {
-    // filter() iterará cada evento. Si la condición matemática retorna 'true', el evento sobrevive.
     return events.filter(event => {
-      // Normalizamos todo a minúsculas (.toLowerCase) para evitar que búsquedas de "Java" no empaten con "JAVA".
       const name = event.name || '';
       const description = event.description || '';
       const category = event.category || 'General';
       const search = searchTerm.toLowerCase();
 
-      // La búsqueda de texto es tolerante: busca tanto en el Título como en la Descripción.
       const matchesSearch = name.toLowerCase().includes(search) ||
         description.toLowerCase().includes(search);
-      // Evaluamos la selección del chip superior. Si dice "Todas", pasa automático. Si no, debe ser exacto.
-      const matchesCategory = selectedCategory === t('list_all') || category === selectedCategory;
+      const matchesCategory = selectedCategory === 'list_all' || category === selectedCategory;
 
-      // El evento debe cumplir obligatoriamente AMBAS pruebas para renderizarse.
       return matchesSearch && matchesCategory;
     });
-  }, [events, searchTerm, selectedCategory, t]);
+  }, [events, searchTerm, selectedCategory]);
 
-  // ==========================================
-  // Matemática de Paginación Local (Client-Side)
-  // ==========================================
-
-  // Math.ceil() redondea hacia arriba. Si tenemos 7 eventos y el límite es 6, 7/6 = 1.1 -> Redondea a 2 páginas.
-  // El fallback "|| 1" existe por si el archivo está vacío (0/6 = 0).
   const totalPages = Math.ceil(filteredEvents.length / ITEMS_PER_PAGE) || 1;
-
-  // (Página Actual - 1) * Límite. En página 2: (2-1)*6 = Índice 6 (el 7mo elemento del array).
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-
-  // .slice(start, end) corta el array sin modificar el original, entregando solo los 6 nodos correspondientes.
   const paginatedEvents = filteredEvents.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-  // If search changes, reset to page 1
-  const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value);
-    setCurrentPage(1);
-  };
-
+  /**
+   * Actualiza la categoría activa y reinicia la paginación a la primera página.
+   * @param {string} category - Clave de categoría o nombre de categoría seleccionado.
+   */
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
     setCurrentPage(1);
@@ -117,7 +97,6 @@ const EventList = ({ events, loading, onDelete }) => {
               className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all font-medium text-slate-800"
               value={searchTerm}
               onChange={(e) => {
-                // Validación básica: máximo 50 caracteres y sin etiquetas HTML raras
                 const val = e.target.value.slice(0, 50).replace(/[<>]/g, '');
                 setSearchTerm(val);
                 setCurrentPage(1);
@@ -143,7 +122,7 @@ const EventList = ({ events, loading, onDelete }) => {
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
             >
-              {category}
+              {category === 'list_all' ? t('list_all') : category}
             </button>
           ))}
         </div>

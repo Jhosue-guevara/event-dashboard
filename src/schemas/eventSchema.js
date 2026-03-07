@@ -16,10 +16,7 @@ export const eventSchema = z.object({
     .max(100, 'El nombre es muy largo')
     .regex(noHtmlRegex, 'No se permiten caracteres especiales (<, >)'),
   date: z.string()
-    .min(1, 'La fecha es obligatoria')
-    .refine((dateString) => new Date(dateString) >= new Date(new Date().setHours(0, 0, 0, 0)), {
-      message: 'La fecha no puede estar en el pasado',
-    }),
+    .min(1, 'La fecha es obligatoria'),
   location: z.string()
     .min(2, 'La ubicación es obligatoria')
     .max(100, 'Ubicación muy larga')

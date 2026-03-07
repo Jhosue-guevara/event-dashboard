@@ -12,10 +12,8 @@ export const useEvents = () => {
   const [error, setError] = useState(null);
 
   /**
-   * MEMOIZACIÓN DE FUNCIÓN ASÍNCRONA
-   * Usamos useCallback para que la función fetchEvents no se vuelva a instanciar 
-   * en memoria cada vez que useEvents re-renderiza.
-   * Esto previene loops infinitos si la pasamos como dependencia a un useEffect.
+   * Obtiene todos los eventos desde la API y los normaliza al formato interno.
+   * Usa `useCallback` para que la referencia de la función sea estable entre renders.
    */
   const fetchEvents = useCallback(async () => {
     setLoading(true);
@@ -25,7 +23,7 @@ export const useEvents = () => {
         id: event.id,
         name: event.name || event.title || 'Evento sin nombre',
         description: event.description || event.body || 'Sin descripción',
-        date: event.date ? new Date(event.date).toLocaleDateString() : new Date().toLocaleDateString(),
+        date: event.date || '',
         location: event.location || 'Local host',
         image: event.image || '',
         category: event.category || 'General',
@@ -39,6 +37,11 @@ export const useEvents = () => {
     }
   }, []);
 
+  /**
+   * Crea un nuevo evento en la API y lo añade al inicio del listado local.
+   * @param {Object} data - Datos del evento a crear.
+   * @returns {Promise<Object>} El evento creado devuelto por la API.
+   */
   const addEvent = async (data) => {
     try {
       const response = await eventService.create(data);
@@ -51,9 +54,9 @@ export const useEvents = () => {
   };
 
   /**
-   * ACTUALIZACIÓN OPTIMISTA (Optimistic UI Update) - Variante
-   * Borramos primero el evento visualmente del State de React para que el usuario sienta gratificación instantánea,
-   * mientras por debajo manda la petición Delete real a la API.
+   * Elimina un evento por su ID aplicando Optimistic UI:
+   * lo quita del estado local de inmediato y luego confirma la eliminación con la API.
+   * @param {string} id - ID del evento a eliminar.
    */
   const removeEvent = async (id) => {
     try {

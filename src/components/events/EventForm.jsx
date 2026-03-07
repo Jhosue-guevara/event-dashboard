@@ -201,7 +201,7 @@ const EventForm = ({ onSubmit, initialData = null, isSubmitting = false }) => {
               <div className="relative">
                 <input
                   type="date"
-                  min={new Date().toISOString().split('T')[0]}
+
                   {...register('date')}
                   className={`w-full px-4 py-2.5 bg-white border rounded-xl text-sm font-medium text-slate-900 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition-all custom-date-input ${errors.date ? 'border-red-500' : 'border-slate-200'}`}
                 />
