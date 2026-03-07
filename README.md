@@ -16,6 +16,22 @@ Dashboard para gestionar eventos. Permite crear, editar, eliminar y listar event
 - Zod + React Hook Form
 - Axios + MockAPI
 
+## Estructura del proyecto
+
+```
+src/
+├── components/     # Componentes de UI reutilizables
+│   ├── events/     # Tarjeta, formulario, lista y skeletons de eventos
+│   └── ui/         # Componentes genéricos (modal, navbar)
+├── context/        # Estado global con Context API (idioma)
+├── hooks/          # Lógica de negocio separada de los componentes
+├── pages/          # Páginas enrutables (lista, detalle, formulario)
+├── router/         # Configuración de rutas y layout principal
+├── schemas/        # Validaciones con Zod
+├── services/       # Llamadas a la API con Axios
+└── App.jsx         # Punto de entrada, proveedores globales
+```
+
 ## Cómo correrlo
 
 1. Clona el repositorio
