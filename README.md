@@ -1,16 +1,54 @@
-# React + Vite
+# Event Dashboard - Senior UI/UX Technical Test 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+¡Hola! Bienvenido al código fuente de mi prueba técnica para el **Event Dashboard**. 
 
-Currently, two official plugins are available:
+Este proyecto fue estructurado demostrando no solo que el código funciona, sino cómo está orquestado bajo el capó siguiendo estándares de la industria, arquitecturas limpias y UX/UI obsesiva.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+##  Características Destacadas (Plus Logrados)
 
-## React Compiler
+Además de cumplir con el CRUD básico de eventos (Leer, Crear, Editar, Eliminar) se ha aportado el siguiente valor técnico:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1.  **Arquitectura Limpia & JSDoc**: Tipado dinámico documentado para IntelliSense y separación modular de responsabilidades.
+2.  **Sistema i18n Nativo (Internacionalización)**: Creado desde cero con Context API para cambiar de Español a Inglés sin bibliotecas pesadas de terceros.
+3.  **Filtrado Híbrido Dinámico (`useMemo`)**: Algoritmos de búsqueda de texto + Categorías auto-generadas combinados mediante hooks matemáticos puros (sin recargas de API).
+4.  **Paginación Client-Side**: Lógica matemática pura para seccionar cientos de resultados en bloques digeribles sin estresar el servidor.
+5.  **Simulación de Carga Realista (Skeleton UI)**: Patrones de diseño de carga percibida en lugar de clásicos spinners genéricos.
+6.  **Validación de Formulario Fuerte (Zod + Hook Form)**: Evita renders innecesarios durante la escritura en el formulario y lanza errores custom al detectar código malicioso.
+7.  **Responsive Design Fluido (Tailwind v4)**: Implementado sin Media Queries personalizadas rígidas. Todo se adapta "mobile-first".
 
-## Expanding the ESLint configuration
+##  Stack Tecnológico
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+*   **Core**: React 18 + Vite.
+*   **Enrutamiento**: React Router DOM (v6).
+*   **Estilos**: Tailwind CSS v4 SDK (Utility First) + Variables Root Nativas (`@theme`).
+*   **Validaciones**: Zod + React Hook Form.
+*   **Notificaciones UI**: Sileo (Micro-librería ligera para Toasts nativos atractivos).
+
+## Arquitectura del Proyecto
+
+```text
+src/
+├── components/          # Componentes reusables de Interfaz
+│   ├── events/          # Fichas, Formularios, Listados y Skeletons de Eventos
+│   └── ui/              # Componentes genéricos mudos (Modales, Navbar)
+├── context/             # Estados Globales (Ej. LanguageContext i18n)
+├── pages/               # Contenedores de vistas ruteables (EventDetail, EventsPage)
+├── router/              # Configuración de URLs públicas y el Layout Maestro
+├── schemas/             # Esquemas de Veracidad para Zod (Anti XSS)
+└── App.jsx              # Application Root (Wrapper de Proveedores Globales)
+```
+
+##  Cómo correr el proyecto en local
+
+1. Asegúrate de tener **Node.js 18+** instalado.
+2. Clona este repositorio o descárgalo localmente.
+3. Abre una terminal y navega hasta la raíz del proyecto.
+4. Ejecuta:
+   ```bash
+   npm install
+   npm run dev
+   ```
+5. Abre `http://localhost:5173` en el navegador.
+
+---
+_Cualquier duda sobre las decisiones de arquitectura las he documentado directamente en el código usando el estándar JSDoc encima de los conectores más relevantes (hooks, context, endpoints, schemas, routers)._
